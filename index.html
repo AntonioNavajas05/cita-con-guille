@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cita previa con Guille</title>
+<meta name="description" content="Tiempo de espera estimado: 7 años. Coge número.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1a3c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cita previa con Guille">
+<meta property="og:description" content="Tiempo de espera estimado: 7 años. Coge número.">
+<meta property="og:url" content="https://antonionavajas05.github.io/cita-con-guille/">
+<meta property="og:image" content="https://antonionavajas05.github.io/cita-con-guille/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --font:-apple-system,"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;
+  --ink:#fff; --ink2:rgba(255,255,255,.80);
+  --line:rgba(255,255,255,.16);
+  --green:#34d35f; --blue:#1488ff; --orange:#ffb35c;
+  --spring:cubic-bezier(.3,1.35,.45,1);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#0a1a3c;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.35 var(--font);letter-spacing:-.015em;color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wall{position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;background:#0a1a3c url(fondo.jpg) center/cover}
+
+/* ---------- cristal ---------- */
+.glass{position:relative;isolation:isolate;border-radius:var(--r,30px);box-shadow:0 14px 40px rgba(2,8,28,.28),0 2px 6px rgba(2,8,28,.16)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;
+  background:var(--tint,rgba(8,20,52,.40));
+  -webkit-backdrop-filter:blur(var(--b,14px)) saturate(1.7);
+  backdrop-filter:blur(var(--b,14px)) saturate(1.7)}
+.glass.lens::before{backdrop-filter:var(--lens) blur(var(--lb,5px)) saturate(1.6)}
+.glass::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 1.2px 1.2px 1px -.4px rgba(255,255,255,.85),inset -1.2px -1.2px 1px -.4px rgba(255,255,255,.55),
+    inset 0 0 0 .5px rgba(255,255,255,.22),inset 0 10px 18px -12px rgba(255,255,255,.45),inset 0 -12px 20px -14px rgba(255,255,255,.35)}
+
+/* ---------- isla ---------- */
+.island{position:fixed;z-index:30;top:calc(env(safe-area-inset-top) + 10px);left:50%;transform:translateX(-50%);
+  background:#000;border-radius:99px;height:38px;display:flex;align-items:center;gap:9px;padding:0 17px 0 13px;
+  font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;transition:width .5s var(--spring);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.island i{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;transition:background .3s}
+.island i.off{background:#8b8b92}
+
+/* ---------- estructura ---------- */
+main{width:100%;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 74px) 16px calc(env(safe-area-inset-bottom) + 122px)}
+h1{font-size:40px;line-height:1.04;font-weight:700;letter-spacing:-.035em;text-wrap:balance;padding:0 6px;text-shadow:0 2px 18px rgba(2,10,40,.45)}
+h2{font-size:22px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.lead{padding:10px 6px 22px;font-size:17px;font-weight:500;text-shadow:0 1px 10px rgba(2,10,40,.6);text-wrap:pretty}
+.card{padding:20px;margin-bottom:16px}
+.small{font-size:15px;color:var(--ink2);text-wrap:pretty}
+
+/* espera */
+.wait{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 4px;text-align:center}
+.wait b{display:block;font-size:58px;font-weight:600;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.wait span{font-size:15px;color:var(--ink2)}
+.wait b.bump{animation:bump .5s var(--spring)}
+@keyframes bump{30%{transform:scale(1.18);color:var(--orange)}}
+.clock{text-align:center;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink2);margin-top:6px}
+.turns{display:flex;justify-content:space-between;border-top:.5px solid var(--line);margin-top:16px;padding-top:14px}
+.turns div:last-child{text-align:right}
+.turns b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* motivos */
+.rows{margin:8px -20px -8px}
+.row{display:flex;width:100%;align-items:center;gap:13px;padding:11px 20px;text-align:left;min-height:56px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:57px;right:20px;border-top:.5px solid var(--line)}
+.row .dot{width:24px;height:24px;border-radius:50%;flex:none;border:1.8px solid rgba(255,255,255,.6);display:grid;place-items:center;transition:.25s}
+.row .dot svg{width:14px;opacity:0;transform:scale(.3);transition:.3s var(--spring)}
+.row[aria-checked=true] .dot{background:var(--blue);border-color:var(--blue)}
+.row[aria-checked=true] .dot svg{opacity:1;transform:none}
+.row strong{display:block;font-weight:500}
+.row small{display:block;font-size:14px;color:var(--ink2)}
+
+/* calendario */
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calh div{display:flex;gap:4px}
+.nav{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.nav:active{background:rgba(255,255,255,.18)} .nav svg{width:20px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.grid>span{font-size:13px;font-weight:600;color:var(--ink2);padding:4px 0}
+.day{height:44px;font-size:19px;color:rgba(255,255,255,.72);text-decoration:line-through;text-decoration-color:#ff8a7a;text-decoration-thickness:2px;border-radius:50%;font-variant-numeric:tabular-nums}
+.day.free{color:#fff;font-weight:600;text-decoration:none;background:var(--green);width:44px;justify-self:center;color:#05260f;animation:pop .6s var(--spring)}
+@keyframes pop{from{transform:scale(0)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.why{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:500;margin:6px 0 12px;text-wrap:balance}
+
+.btn{display:block;width:100%;min-height:54px;padding:8px 18px;border-radius:99px;font-weight:600;font-size:17px;text-align:center;transition:transform .35s var(--spring);--r:99px;color:#fff;text-decoration:none}
+.btn:active{transform:scale(1.035)}
+.btn.blue{--tint:rgba(0,104,232,.86)} .btn.green{--tint:rgba(10,128,52,.88)} .btn.clear{--tint:rgba(8,20,52,.46)}
+.btn[disabled]{opacity:1;cursor:default}
+a.btn{display:grid;place-items:center}
+
+/* barra */
+.tabs{position:fixed;z-index:25;left:50%;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(396px,calc(100% - 32px));height:66px;--r:99px;--b:12px;--lb:6px;--tint:rgba(8,18,46,.56);display:grid;grid-template-columns:repeat(3,1fr);padding:4px}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;letter-spacing:0;border-radius:99px;position:relative}
+.tabs svg{width:25px;height:25px}
+.pill{position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:99px;background:rgba(255,255,255,.22);box-shadow:inset 1px 1px 1px -.3px rgba(255,255,255,.7),inset -1px -1px 1px -.3px rgba(255,255,255,.4);transition:transform .5s var(--spring)}
+
+/* chat */
+#chat main{}
+.chatbox{display:flex;flex-direction:column;gap:7px;min-height:250px;padding:6px 0 14px}
+.me{align-self:flex-end;max-width:82%;text-align:right}
+.bub{display:inline-block;text-align:left;background:var(--blue);background:#0a72e6;border-radius:21px;padding:9px 15px;overflow-wrap:anywhere;animation:up .35s var(--spring)}
+.st{font-size:12.5px;font-weight:600;padding:3px 6px 0;min-height:20px;letter-spacing:-.005em;text-shadow:0 1px 5px rgba(2,10,40,.7)}
+.sys{align-self:center;text-align:center;font-size:14px;font-weight:500;max-width:88%;padding:7px 14px;border-radius:18px;background:rgba(6,16,44,.62);animation:up .35s var(--spring);text-wrap:balance}
+.typing{align-self:flex-start;display:flex;gap:5px;background:rgba(6,16,44,.62);padding:15px 16px;border-radius:21px;animation:up .35s var(--spring)}
+.typing i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.35}30%{opacity:1}}
+@keyframes up{from{transform:translateY(14px) scale(.94)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{--r:99px;--tint:rgba(8,20,52,.46);padding:0 16px;min-height:44px;font-size:15px;font-weight:500}
+.compose{--r:27px;display:flex;align-items:center;padding:5px 5px 5px 18px;min-height:54px}
+.compose input{flex:1;min-width:0;outline:none;font-size:17px;height:44px}
+.compose input::placeholder{color:rgba(255,255,255,.75)}
+.compose:focus-within{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}
+.send{width:44px;height:44px;border-radius:50%;background:#0a72e6;display:grid;place-items:center}.send svg{width:21px}
+
+/* notificaciones */
+.notes{display:grid;gap:8px;margin-bottom:20px}
+.note{--r:24px;padding:12px 16px;display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-weight:500}
+.note time{font-size:14px;color:var(--ink2);white-space:nowrap;font-weight:400}
+.two{display:grid;gap:12px;justify-items:center}
+
+/* hoja */
+dialog{border:0;background:none;color:inherit;padding:0;margin:auto auto 0;width:100%;max-width:460px;max-height:100dvh;overflow:visible}
+dialog::backdrop{background:rgba(3,8,26,.45)}
+dialog[open] .sheet{animation:sheet .55s cubic-bezier(.2,1.1,.35,1)}
+@keyframes sheet{from{transform:translateY(100%)}}
+.sheet{--r:38px;--b:26px;--tint:rgba(10,22,56,.66);margin:0 8px calc(env(safe-area-inset-bottom) + 8px);padding:26px 20px 20px}
+.log{list-style:none;padding:0;display:grid;gap:14px;min-height:178px;margin-top:18px}
+.log li{animation:up .4s var(--spring);display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.log time{color:var(--ink2);font-variant-numeric:tabular-nums;font-weight:400}
+.pass{background:#fff;color:#0b1430;border-radius:22px;overflow:hidden;margin:0 0 16px;animation:up .5s var(--spring)}
+.pass header{background:#0a5fd0;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.pass header b{font-size:22px;font-variant-numeric:tabular-nums}
+.pass .body{padding:16px 18px 4px}
+.pass dt{font-size:13px;color:#4c5570}
+.pass dd{margin:0 0 12px;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.pass dd.big{text-wrap:balance;font-size:27px;letter-spacing:-.035em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.bars{height:52px;margin:2px 18px 8px;display:flex;justify-content:space-between}
+.bars i{background:#0b1430}
+.pass footer{padding:0 18px 16px;font-size:13px;color:#4c5570;text-align:center;text-wrap:balance}
+.acts{display:grid;gap:10px}
+@media (max-width:350px){h1{font-size:34px}.wait b{font-size:46px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wall"></div>
+<div class="island" id="island" role="status"><i></i><span>Guille está en línea</span></div>
+
+<main>
+  <section id="cita">
+    <h1>Cita previa con Guille</h1>
+    <p class="lead">Escribirle por WhatsApp no funciona. Coge número y espera sentado.</p>
+
+    <div class="glass card" data-lens>
+      <h2>Tiempo de espera</h2>
+      <div class="wait" aria-live="off">
+        <div><b id="wy">7</b><span>años</span></div>
+        <div><b id="wm">2</b><span>meses</span></div>
+        <div><b id="wd">14</b><span>días</span></div>
+      </div>
+      <div class="clock" id="wc">06:41:09</div>
+      <div class="turns">
+        <div><span class="small">Atendiendo al</span><b>A-003</b></div>
+        <div><span class="small">Tu número</span><b id="turn">A-4828</b></div>
+      </div>
+    </div>
+
+    <div class="glass card">
+      <h2 id="mt">¿Qué quieres de Guille?</h2>
+      <div class="rows" role="radiogroup" aria-labelledby="mt" id="rows"></div>
+    </div>
+
+    <div class="glass card">
+      <div class="calh">
+        <h2 id="month"></h2>
+        <div>
+          <button class="nav" id="prev" aria-label="Mes anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+          <button class="nav" id="next" aria-label="Mes siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="why" id="why" aria-live="polite">Todo completo. Prueba a tocar un día.</p>
+      <button class="glass btn blue" id="find">Buscar el primer hueco</button>
+    </div>
+  </section>
+
+  <section id="chat" hidden>
+    <h1>Sala de espera</h1>
+    <p class="lead">Escríbele mientras tanto. Tienes <span id="ahead">4827</span> mensajes delante.</p>
+    <div class="chatbox" id="box" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="glass compose" id="form">
+      <input id="txt" maxlength="140" placeholder="Mensaje para Guille" aria-label="Mensaje para Guille" autocomplete="off" enterkeyhint="send">
+      <button class="send" aria-label="Enviar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16.5V3.5M4.5 9 10 3.5 15.5 9"/></svg></button>
+    </form>
+  </section>
+
+  <section id="guille" hidden>
+    <h1>Hombre, Guille. Dichosos los ojos.</h1>
+    <p class="lead">Tienes 4827 mensajes sin contestar. Te dejamos los últimos.</p>
+    <div class="notes" id="notes"></div>
+    <div class="two">
+      <a class="glass btn green" href="https://wa.me/?text=Perd%C3%B3n%2C%20estaba%20vivo.%20Ahora%20s%C3%AD%20te%20leo." target="_blank" rel="noopener">Contestar ahora</a>
+      <button class="glass btn clear" id="later">Luego contesto</button>
+    </div>
+  </section>
+</main>
+
+<nav class="glass tabs" data-lens aria-label="Secciones">
+  <span class="pill" id="pill"></span>
+  <button data-tab="cita" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M3.5 10h17M8 2.8V6M16 2.8V6"/></svg>Cita</button>
+  <button data-tab="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7.5 3v3.5c0 2.5 4.5 4 4.5 5.500s-4.500 3-4.500 5.500V21M16.500 3v3.500c0 2.500-4.500 4-4.500 5.500s4.500 3 4.500 5.500V21"/></svg>Sala de espera</button>
+  <button data-tab="guille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4.300"/><path d="M4 20.500c.8-4 4-6 8-6s7.200 2 8 6"/></svg>Soy Guille</button>
+</nav>
+
+<dialog id="dlg" aria-label="Reserva"><div class="glass sheet" id="sheet"></div></dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<script>
+const $=s=>document.querySelector(s), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---- espera y motivos ---- */
+const MOT=[
+ {t:'Quedar esta tarde',n:'Hay hueco, pero no esta tarde',w:[7,2,14]},
+ {t:'Preguntarle si ha leído lo otro',n:'Lo ha leído',w:[4,9,3]},
+ {t:'Una urgencia de verdad',n:'Cola rápida',w:[3,0,1]},
+ {t:'Mandarle un meme',n:'Contesta “jajaja” y vuelve a desaparecer',w:[0,8,20]},
+ {t:'Que me haga un Bizum',n:'Lo verán tus nietos',w:[99,11,30]}
+];
+let mot=0, W=[7,2,14], sec=6*3600+41*60+9;
+$('#rows').innerHTML=MOT.map((m,i)=>`<button class="row" role="radio" aria-checked="${!i}" data-i="${i}"><span class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="m2.500 7.500 3 3 6-7"/></svg></span><span><strong>${m.t}</strong><small>${m.n}</small></span></button>`).join('');
+$('#rows').onclick=e=>{const b=e.target.closest('.row');if(!b)return;mot=+b.dataset.i;
+  document.querySelectorAll('.row').forEach(r=>r.setAttribute('aria-checked',r===b));
+  W=[...MOT[mot].w];paintW(true);resetCal()};
+function paintW(b){['#wy','#wm','#wd'].forEach((s,i)=>{const el=$(s);if(el.textContent!=W[i]){el.textContent=W[i];bump(el)}});}
+function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+let tick=0;
+setInterval(()=>{sec=(sec+1)%86400;const p=n=>String(n).padStart(2,'0');
+  $('#wc').textContent=`${p(sec/3600|0)}:${p((sec/60|0)%60)}:${p(sec%60)}`;
+  if(++tick%5==0){if(++W[2]>30){W[2]=0;if(++W[1]>11){W[1]=0;W[0]++}}paintW()}},1000);
+
+/* ---- calendario ---- */
+const now=new Date(), MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+let view=new Date(now.getFullYear(),now.getMonth(),1), target=null, busy=false;
+const WHY=['Tenía el móvil en silencio. Desde 2019.','Lo vio en la notificación y ya le pareció suficiente.','Te contestó mentalmente.','Estaba en la ducha. Seis horas.','Sin batería. Al 84 %.','Dijo “ahora te digo” y no dijo cuándo.','Abrió el chat, sonrió y lo cerró.','Se quedó dormido. A las cinco de la tarde.','Pensaba que ya te había contestado.','Está en línea, pero no para ti.','No lo vio. Estaba viendo el móvil.','Escribió “jaj” y se cansó.'];
+let wi=Math.floor(Math.random()*WHY.length);
+function drawCal(){
+  const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  $('#month').textContent=MES[m][0].toUpperCase()+MES[m].slice(1)+' '+y;
+  let h=['L','M','X','J','V','S','D'].map(d=>`<span>${d}</span>`).join('')+(off?`<i style="grid-column:span ${off}"></i>`:'');
+  for(let d=1;d<=n;d++){const f=target&&target.getFullYear()==y&&target.getMonth()==m&&target.getDate()==d;
+    h+=`<button class="day${f?' free':''}" aria-label="${d} de ${MES[m]}, ${f?'libre':'completo'}">${d}</button>`}
+  $('#grid').style.minHeight=(26+44*6)+'px';
+  $('#grid').innerHTML=h}
+$('#grid').onclick=e=>{const b=e.target.closest('.day');if(!b||busy)return;
+  if(b.classList.contains('free'))return book();
+  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#why').textContent=WHY[wi++%WHY.length]};
+const move=k=>{if(busy)return;const v=new Date(view.getFullYear(),view.getMonth()+k,1);
+  if(v<new Date(now.getFullYear(),now.getMonth(),1)){$('#why').textContent='En el pasado tampoco contestaba.';return}view=v;drawCal()};
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+function resetCal(){if(busy)return;target=null;view=new Date(now.getFullYear(),now.getMonth(),1);$('#find').textContent='Buscar el primer hueco';$('#why').textContent='Todo completo. Prueba a tocar un día.';drawCal()}
+$('#find').onclick=async()=>{if(busy)return;if(target)return book();
+  busy=true;$('#find').textContent='Buscando…';$('#why').textContent='Mirando la agenda de Guille.';
+  const w=MOT[mot].w,t=new Date(now.getFullYear()+w[0],now.getMonth()+w[1],now.getDate()+w[2]);
+  const s=now.getFullYear()*12+now.getMonth(),e=t.getFullYear()*12+t.getMonth(),N=Math.min(38,e-s);
+  for(let i=1;i<=N;i++){const k=i/N,q=Math.round(s+(e-s)*(k<.5?2*k*k:1-2*(1-k)*(1-k)));view=new Date(q/12|0,q%12,1);drawCal();await wait(45+150*Math.pow(Math.abs(2*k-1),3))}
+  target=t;drawCal();busy=false;
+  $('#why').textContent='Uno libre, a las 04:37 de la madrugada. Corre.';$('#find').textContent='Reservar esa cita'};
+drawCal();
+
+/* ---- reserva ---- */
+const dlg=$('#dlg'),sheet=$('#sheet');
+const hhmm=(k=0)=>new Date(Date.now()+k*60000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+let run=0;
+async function book(){
+  const id=++run;dlg.showModal();
+  sheet.innerHTML='<h2>Avisando a Guille</h2><ul class="log" aria-live="polite"></ul>';
+  const ul=sheet.querySelector('.log');
+  for(const [t,ms] of [['Solicitud enviada',900],['Guille la ha visto',1300],['Guille está escribiendo…',2200],['Ha dejado de escribir',1500],['Damos el silencio por un sí',1500]]){
+    if(id!=run)return;ul.insertAdjacentHTML('beforeend',`<li><span>${t}</span><time>${hhmm()}</time></li>`);await wait(ms)}
+  if(id!=run||!dlg.open)return;
+  const f=target.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let bars='';for(let i=0;i<46;i++)bars+=`<i style="width:${1+(i*7%4)}px"></i>`;
+  sheet.innerHTML=`<div class="pass"><header><span>Cita con Guille</span><b>${$('#turn').textContent}</b></header>
+   <dl class="body"><dt>Fecha</dt><dd class="big">${f[0].toUpperCase()+f.slice(1)}</dd>
+   <div class="cols"><div><dt>Hora</dt><dd>04:37</dd></div><div><dt>Duración</dt><dd>11 segundos</dd></div></div>
+   <dt>Motivo</dt><dd>${MOT[mot].t}</dd></dl><div class="bars">${bars}</div>
+   <footer>Preséntate con dos años de antelación. Guille puede no presentarse.</footer></div>
+   <div class="acts"><button class="glass btn blue" id="share">Compartir justificante</button><button class="glass btn clear" id="close">Cerrar</button></div>`;
+  $('#close').onclick=()=>dlg.close();
+  $('#share').onclick=async()=>{const text=`Ya tengo cita con Guille: ${f} a las 04:37.`,url=location.href.split('#')[0];
+    try{if(navigator.share)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);$('#share').textContent='Copiado'}}
+    catch(e){if(e.name!='AbortError')$('#share').textContent='No se ha podido compartir'}};
+}
+dlg.addEventListener('close',()=>run++);
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---- sala de espera ---- */
+const box=$('#box');let ahead=4827,sent=0;
+const END=['Guille ha visto tu mensaje. Enhorabuena, hay gente que no llega ni a eso.','Guille ha empezado a escribir y se le ha pasado.','Guille ha reaccionado con el pulgar. Mentalmente.','Guille está en línea hablando con otra persona.','Tu mensaje se ha añadido a la lista de cosas que contestará luego.','Guille ha subido una historia. A ti no te ha contestado.','Si insistes, pasas al final de la cola. Ya has pasado.'];
+$('#chips').innerHTML=['¿Vienes o qué?','Guille','GUILLE','Te estoy viendo en línea'].map(t=>`<button class="glass chip" type="button">${t}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b)say(b.textContent)};
+$('#form').onsubmit=e=>{e.preventDefault();const v=$('#txt').value.trim();if(v){$('#txt').value='';say(v)}};
+const down=()=>box.lastElementChild&&$('#form').scrollIntoView({block:'nearest',behavior:'smooth'});
+function sys(t){const s=document.createElement('div');s.className='sys';s.textContent=t;box.append(s)}
+async function say(t){
+  const n=sent++,m=document.createElement('div');m.className='me';m.innerHTML='<span class="bub"></span><div class="st">Enviado</div>';
+  m.firstChild.textContent=t;box.append(m);while(box.children.length>9)box.firstChild.remove();
+  const st=m.lastChild;await wait(900);st.textContent='Entregado';await wait(1000);st.textContent='Visto a las '+hhmm();
+  isl('Guille está escribiendo…');const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';box.append(d);
+  await wait(2600);d.remove();isl('Guille ha dejado de escribir',1);
+  sys(END[n%END.length]);ahead+=1+Math.floor(Math.random()*9);$('#ahead').textContent=ahead;
+}
+sys('Estás en la cola. Esto puede tardar entre 7 años y nunca.');
+
+/* ---- soy guille ---- */
+$('#notes').innerHTML=[['Tío','hace 3 semanas'],['¿Quedamos a las ocho?','hace 3 semanas'],['Guille son las ocho y media','hace 3 semanas'],['Te veo en línea','hace 2 días'],['Da igual, he hecho una web','ahora']].map(([a,b])=>`<div class="glass note"><span>${a}</span><time>${b}</time></div>`).join('');
+const L=['¿Luego cuándo?','Eso dijiste en marzo','Este botón no funciona','Guille, el verde'];let li=0;
+$('#later').onclick=e=>{const b=e.currentTarget;if(li>=L.length){b.style.visibility='hidden';return}
+  b.textContent=L[li++];b.style.width=(100-li*11)+'%';b.style.transform=`rotate(${li%2?-1.6:1.6}deg)`};
+
+/* ---- pestañas ---- */
+const T=['cita','chat','guille'],pos={};let cur='cita';
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.tab;
+  pos[cur]=scrollY;cur=t;T.forEach(x=>$('#'+x).hidden=x!=t);
+  document.querySelectorAll('.tabs button').forEach(x=>x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  $('#pill').style.transform=`translateX(${T.indexOf(t)*100}%)`;scrollTo(0,pos[t]||0);lenses()};
+
+/* ---- isla ---- */
+const is=$('#island');let hold=0;
+function isl(t,off){hold=Date.now()+6000;setIsl(t,off)}
+function setIsl(t,off){const a=is.offsetWidth;is.style.width='auto';is.lastChild.textContent=t;is.firstChild.className=off?'off':'';
+  const b=Math.ceil(is.getBoundingClientRect().width);is.style.width=a+'px';void is.offsetWidth;is.style.width=b+'px'}
+const S=[['Guille está escribiendo…'],['Guille ha dejado de escribir',1],['Últ. vez: hace un segundo',1],['Guille está en línea']];let si=0;
+setInterval(()=>{if(Date.now()>hold)setIsl(...S[si++%4])},3400);
+
+/* ---- refracción del cristal en los bordes (solo donde el navegador la soporta) ---- */
+const canLens=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>b.brand=='Chromium'));
+function lens(el,i){
+  const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||el.dataset.s==w+'x'+h)return;el.dataset.s=w+'x'+h;
+  const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||30,h/2,w/2),bz=Math.min(24,h/2),c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d'),im=g.createImageData(w,h),D=im.data;
+  for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p+=4){
+    const px=x+.5-w/2,py=y+.5-h/2,qx=Math.abs(px)-w/2+r,qy=Math.abs(py)-h/2+r,ax=Math.max(qx,0),ay=Math.max(qy,0),L=Math.hypot(ax,ay);
+    const d=-(L+Math.min(Math.max(qx,qy),0)-r);let nx=0,ny=0;
+    if(L>0){nx=ax/L;ny=ay/L}else if(qx>qy)nx=1;else ny=1;
+    const k=d<bz?Math.pow(1-Math.max(d,0)/bz,2):0;
+    D[p]=128-127*nx*Math.sign(px)*k;D[p+1]=128-127*ny*Math.sign(py)*k;D[p+2]=128;D[p+3]=255}
+  g.putImageData(im,0,0);const id='lens'+i;document.getElementById(id)?.remove();
+  $('#defs').insertAdjacentHTML('beforeend',`<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter>`);
+  el.style.setProperty('--lens',`url(#${id})`);el.classList.add('lens')}
+function lenses(){if(canLens)document.querySelectorAll('[data-lens]').forEach(lens)}
+lenses();addEventListener('resize',lenses);
+</script>
+</body>
+</html>
